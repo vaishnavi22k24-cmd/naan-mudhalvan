@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VFX & VR Technology – Project | Vaishnavi S</title>
+  <meta name="description" content="Project report website on VFX and VR Technology by Vaishnavi S, 2nd Year B.Sc CS – VFX Developer." />
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --accent: #7c3aed;
+      --accent-2: #22d3ee;
+      --ring: rgba(124,58,237,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 10% 10%, rgba(124,58,237,.15), transparent 60%), radial-gradient(1000px 700px at 90% 20%, rgba(34,211,238,.15), transparent 60%), var(--bg);color:var(--text);font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial}
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(11,18,32,.95), rgba(11,18,32,.6));backdrop-filter: blur(8px);border-bottom:1px solid #1f2937;z-index:5}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    nav .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:12px;background:conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent));box-shadow:0 0 0 6px rgba(124,58,237,.15)}
+    .brand h1{font-size:1.05rem;margin:0}
+    .actions{display:flex;gap:10px}
+    .btn{appearance:none;border:1px solid #334155;background:#111827;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;transition:.2s;box-shadow:0 0 0 0 var(--ring)}
+    .btn:hover{transform:translateY(-1px);border-color:#475569}
+    .btn.primary{background:linear-gradient(135deg, var(--accent), var(--accent-2));border:none}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:36px 0}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));border:1px solid #1f2937;border-radius:20px;padding:20px}
+    .hero h2{font-size:2rem;margin:.25rem 0}
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;background:#1f2937;border:1px solid #334155;padding:6px 10px;border-radius:999px;font-size:.85rem;margin:4px 6px 0 0}
+
+    .grid{display:grid;gap:20px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+    }
+
+    h3{margin:10px 0 6px}
+    section{scroll-margin-top:90px}
+
+    .kpi{display:flex;gap:16px;align-items:center}
+    .kpi .icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg, rgba(124,58,237,.2), rgba(34,211,238,.2));display:grid;place-items:center;border:1px solid #334155}
+    .kpi strong{font-size:1.15rem}
+
+    .timeline{position:relative;padding-left:22px}
+    .timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:#334155}
+    .tl-item{position:relative;margin:16px 0;padding-left:12px}
+    .tl-item::before{content:"";position:absolute;left:-2px;top:8px;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .thumb{aspect-ratio:16/9;border-radius:14px;border:1px dashed #334155;display:grid;place-items:center}
+
+    footer{padding:40px 0;color:#94a3b8}
+    .small{font-size:.9rem}
+
+    /* Print-friendly */
+    @media print{
+      header,.actions,.thumb .only-screen{display:none !important}
+      body{background:white;color:black}
+      .card{border-color:#999}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <h1>VFX & VR Technology – Project</h1>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn primary" onclick="toggleTheme()">Toggle Theme</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card">
+        <p class="tag">Name: <strong>Vaishnavi S</strong></p>
+        <p class="tag">Program: <strong>2nd Year B.Sc CS</strong></p>
+        <p class="tag">Role: <strong>VFX Developer</strong></p>
+        <h2>Project: Fusion of <span style="color:#a78bfa">VFX</span> & <span style="color:#67e8f9">VR</span></h2>
+        <p class="muted">This project explores how Visual Effects (VFX) and Virtual Reality (VR) converge to create immersive storytelling and interactive experiences across film, gaming, education, and industry.</p>
+        <div class="kpi">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <div>
+            <strong>Objectives</strong>
+            <div class="muted small">Understand pipelines & tools • Build a small demo • Evaluate performance & UX • Discuss future scope</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#tech">Tech Stack</a></li>
+          <li><a href="#pipeline">Methodology / Pipeline</a></li>
+          <li><a href="#demo">Demo & Results</a></li>
+          <li><a href="#scope">Future Scope</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+        <p class="muted small">Tip: Use the <em>Print / Save PDF</em> button to export this as your project report.</p>
+      </div>
+    </section>
+
+    <!-- ABSTRACT -->
+    <section id="abstract" class="card">
+      <h3>Abstract</h3>
+      <p>
+        The study presents a compact analysis and prototype showcasing the integration of VFX and VR. VFX enables photorealistic or stylized visuals via techniques like compositing, 3D modeling, simulation, and motion tracking. VR delivers immersive environments rendered in real time with spatial audio and interaction. Together, they enable cinematic-quality interactive experiences for learning, training, entertainment, and design visualization.
+      </p>
+      <div class="grid cols-3">
+        <div class="card"><strong>Keywords</strong><br><span class="muted">VFX, VR, CGI, Compositing, Real‑time Rendering, Unity, Unreal, Motion Tracking</span></div>
+        <div class="card"><strong>Deliverables</strong><br><span class="muted">Report webpage (this), PDF export, short demo video, Git repo (optional)</span></div>
+        <div class="card"><strong>Evaluation</strong><br><span class="muted">Clarity • Practical demo • Research depth • Presentation quality</span></div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="tech" class="card">
+      <h3>Technology & Tools</h3>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>VFX Stack</h4>
+          <ul class="muted">
+            <li>3D: <strong>Blender</strong> / Autodesk <strong>Maya</strong></li>
+            <li>Compositing: <strong>Nuke</strong> / <strong>After Effects</strong></li>
+            <li>Tracking: Camera & motion tracking, matchmove</li>
+            <li>Simulation: Particles, smoke, fire, fluids</li>
+            <li>Color: LUTs, grading, linear workflow (ACES)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>VR Stack</h4>
+          <ul class="muted">
+            <li>Engines: <strong>Unity</strong> / <strong>Unreal Engine</strong> (real‑time rendering)</li>
+            <li>Hardware: Meta Quest / HTC Vive / Valve Index</li>
+            <li>UX: Teleport & smooth locomotion, interaction, comfort</li>
+            <li>Audio: Spatial audio, reverb zones, occlusion</li>
+            <li>Optimization: Draw calls, LODs, light baking, foveated rendering</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE / METHODOLOGY -->
+    <section id="pipeline" class="card">
+      <h3>Methodology / Production Pipeline</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <strong>1. Pre‑production</strong>
+          <div class="muted">Concept, script, storyboard, references, scope & milestones.</div>
+        </div>
+        <div class="tl-item">
+          <strong>2. Asset Creation</strong>
+          <div class="muted">Modeling, texturing, rigging, HDRI setup; capture plates/greenscreen.</div>
+        </div>
+        <div class="tl-item">
+          <strong>3. Compositing & FX</strong>
+          <div class="muted">Keying, tracking, rotoscoping, simulations, lighting & matchmove.</div>
+        </div>
+        <div class="tl-item">
+          <strong>4. Real‑time Integration (VR)</strong>
+          <div class="muted">Import assets into Unity/Unreal, set materials, lighting, interactions.</div>
+        </div>
+        <div class="tl-item">
+          <strong>5. Optimization & UX</strong>
+          <div class="muted">Frame‑time budget, baked lighting, LODs, shader variants, comfort tests.</div>
+        </div>
+        <div class="tl-item">
+          <strong>6. Testing & Evaluation</strong>
+          <div class="muted">User testing, motion‑sickness checks, qualitative feedback, bug fixes.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO / RESULTS -->
+    <section id="demo" class="card">
+      <h3>Demo & Results</h3>
+      <p class="muted">Replace the placeholders below with your own demo media or links.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>VFX Shot Breakdown</h4>
+          <div class="gallery">
+            <div class="thumb"><span class="only-screen">Before / Plate</span></div>
+            <div class="thumb"><span class="only-screen">CG Render</span></div>
+            <div class="thumb"><span class="only-screen">Composited</span></div>
+          </div>
+          <p class="small muted">Tip: Export frames or screenshots from your editor and drop them here as &lt;img src="..." /&gt;.</p>
+        </div>
+        <div class="card">
+          <h4>VR Experience</h4>
+          <p class="muted small">Embed a video (e.g., MP4) or link to your build.</p>
+          <!-- Example video placeholder -->
+          <video controls style="width:100%;border-radius:14px;border:1px solid #334155">
+            <source src="" type="video/mp4" />
+          </video>
+          <p class="small">Download VR Build: <a href="#">Add link here</a></p>
+        </div>
+      </div>
+      <div class="grid cols-3" style="margin-top:10px">
+        <div class="card"><strong>Metrics</strong><br><span class="muted small">Target FPS: 72/90 • Avg frametime &lt; 13 ms • Polycount budget</span></div>
+        <div class="card"><strong>User Feedback</strong><br><span class="muted small">Comfort level, interaction intuitiveness, realism of VFX</span></div>
+        <div class="card"><strong>Limitations</strong><br><span class="muted small">Hardware constraints, lighting challenges, simulation cost</span></div>
+      </div>
+    </section>
+
+    <!-- FUTURE SCOPE -->
+    <section id="scope" class="card">
+      <h3>Future Scope</h3>
+      <ul class="muted">
+        <li>AI‑assisted rotoscoping, denoising, material capture.</li>
+        <li>Photorealistic real‑time rendering with path tracing and DLSS/FSR.</li>
+        <li>Haptic feedback and hand‑tracking interactions in VR.</li>
+        <li>Cloud streaming for high‑fidelity VR on lightweight headsets.</li>
+      </ul>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references" class="card">
+      <h3>References</h3>
+      <ol class="muted">
+        <li>Blender / Maya documentation for modeling, shading, and animation.</li>
+        <li>Nuke / After Effects user guides for compositing and keying.</li>
+        <li>Unity / Unreal Engine docs for VR setup and performance optimization.</li>
+        <li>Academic papers on motion tracking, rendering, and VR comfort.</li>
+      </ol>
+    </section>
+
+    <!-- ABOUT AUTHOR / ACKNOWLEDGEMENTS -->
+    <section class="card">
+      <h3>About the Author</h3>
+      <p><strong>Vaishnavi S</strong> • Second Year B.Sc Computer Science • VFX Developer</p>
+      <p class="muted">Interests: Compositing, 3D look‑dev, real‑time rendering, VR storytelling.</p>
+      <h4>Acknowledgements</h4>
+      <p class="muted">Faculty mentors, teammates, and the college music club for creative feedback.</p>
+    </section>
+
+    <footer class="container">
+      <div class="muted small">© <span id="year"></span> Vaishnavi S • VFX & VR Technology Project</div>
+    </footer>
+  </main>
+
+  <script>
+    function toggleTheme(){
+      const dark = document.body.dataset.theme !== 'light';
+      if(dark){
+        document.body.dataset.theme = 'light';
+        document.documentElement.style.setProperty('--bg', '#f7f7fb');
+        document.documentElement.style.setProperty('--card', '#ffffff');
+        document.documentElement.style.setProperty('--text', '#0b1220');
+        document.documentElement.style.setProperty('--muted', '#334155');
+        document.documentElement.style.setProperty('--ring', 'rgba(124,58,237,.25)');
+      } else {
+        document.body.dataset.theme = 'dark';
+        document.documentElement.style.setProperty('--bg', '#0b1220');
+        document.documentElement.style.setProperty('--card', '#0f172a');
+        document.documentElement.style.setProperty('--text', '#e2e8f0');
+        document.documentElement.style.setProperty('--muted', '#94a3b8');
+        document.documentElement.style.setProperty('--ring', 'rgba(124,58,237,.35)');
+      }
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
